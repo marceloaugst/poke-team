@@ -39,15 +39,7 @@ export function Location({ pokemon, game }: { pokemon: Pokemon; game: GameId }) 
     <section>
       <h3>Onde encontrar</h3>
       {wild ? (
-        <>
-          <p className="wild">{wild.text}</p>
-          <p className="hint">
-            Fonte:{' '}
-            <a href={wild.url} target="_blank" rel="noreferrer">Bulbapedia</a>{' '}
-            (<a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noreferrer">CC BY-NC-SA 2.5</a>).
-            Use o campo abaixo para a sua anotação.
-          </p>
-        </>
+        <p className={`wild ${game}`}>{wild.text}</p>
       ) : (
         <p className="hint">
           Sem dados da Bulbapedia para este jogo. Consulte na{' '}

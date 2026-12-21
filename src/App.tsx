@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { TYPE_NAMES, loadPokemon } from './api'
 import { PokemonDetails } from './components/PokemonDetails'
+import { AddDialog } from './components/NaturePicker'
 import { PokemonCard } from './components/PokemonCard'
 import { Items } from './components/Items'
 import { Routes } from './components/routes/Routes'
 import { TeamPanel } from './components/TeamPanel'
 import { GAMES, GAME_IDS } from './games'
 import { useCollection } from './useCollection'
-import type { Pokemon } from './types'
+import type { GameId, Pokemon } from './types'
 
 type Page = 'home' | 'teams' | 'favorites' | 'items' | 'routes'
 type Filter = 'all' | 'sv' | 'za' | 'both' | 'only-sv' | 'only-za'
@@ -30,6 +31,7 @@ export default function App({ username, onLogout }: { username: string; onLogout
   const [type, setType] = useState('')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Pokemon | null>(null)
+  const [adding, setAdding] = useState<{ pokemon: Pokemon; game: GameId } | null>(null)
   const { teams, favorites, add, remove, move, toggleFavorite, builds, setBuild, dbError, retry } = useCollection()
 
   useEffect(() => {
@@ -144,7 +146,7 @@ export default function App({ username, onLogout }: { username: string; onLogout
                   pokemon={p}
                   teams={teams}
                   favorite={favorites.includes(p.id)}
-                  onAdd={add}
+                  onAdd={(pokemon, game) => setAdding({ pokemon, game })}
                   onToggleFavorite={toggleFavorite}
                   onOpen={setSelected}
                 />
@@ -154,12 +156,22 @@ export default function App({ username, onLogout }: { username: string; onLogout
         )}
       </main>
 
+      {adding && (
+        <AddDialog
+          pokemon={adding.pokemon}
+          game={adding.game}
+          onAdd={(build) => { add(adding.pokemon, adding.game); setBuild(adding.game, adding.pokemon.id, build) }}
+          onClose={() => setAdding(null)}
+        />
+      )}
+
       {selected && (
         <PokemonDetails
           pokemon={selected}
           teams={teams}
           builds={builds}
           onBuild={setBuild}
+          onAdd={add}
           dbError={dbError}
           onClose={() => setSelected(null)}
         />

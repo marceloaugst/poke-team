@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_BUILD, type Build } from '../../shared/build'
 import { TYPE_NAMES, spriteUrl } from '../api'
-import { STATS, loadDetails, statAt, type Details } from '../details'
-import { GAMES } from '../games'
+import { STATS, loadDetails, loadEvolutions, statAt, type Details, type Evolution } from '../details'
+import { GAMES, GAME_IDS } from '../games'
+import { blockReason } from '../useCollection'
+import { NaturePicker } from './NaturePicker'
 import { Location } from './Location'
 import type { GameId, Pokemon } from '../types'
 
@@ -11,14 +13,53 @@ interface Props {
   teams: Record<GameId, number[]>
   builds: Record<GameId, Record<number, Build>>
   onBuild: (game: GameId, id: number, build: Build) => void
+  onAdd: (pokemon: Pokemon, game: GameId) => void
   dbError: string
   onClose: () => void
 }
 
-export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClose }: Props) {
+type Tab = 'status' | 'abilities' | 'moves' | 'location'
+const TABS: [Tab, string][] = [
+  ['status', 'Status'],
+  ['abilities', 'Habilidades'],
+  ['moves', 'Golpes por nível'],
+  ['location', 'Onde encontrar'],
+]
+
+function EvolutionNode({ node, current }: { node: Evolution; current: number }) {
+  return (
+    <div className="evo-node">
+      <div className={node.id === current ? 'evo-mon current' : 'evo-mon'}>
+        <img src={spriteUrl(node.id)} alt="" loading="lazy" />
+        <span>{node.name}</span>
+      </div>
+      {node.next.length > 0 && (
+        <div className="evo-next">
+          {node.next.map((child) => (
+            <div key={child.id} className="evo-branch">
+              <span className="evo-arrow">→ <small>{child.how}</small></span>
+              <EvolutionNode node={child} current={current} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function isOutside(e: { clientX: number; clientY: number }, el: HTMLElement) {
+  const r = el.getBoundingClientRect()
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+}
+
+export function PokemonDetails({ pokemon, teams, builds, onBuild, onAdd, dbError, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const pressedOutside = useRef(false)
   const [details, setDetails] = useState<Details | null>(null)
   const [error, setError] = useState('')
+  const [tab, setTab] = useState<Tab>('status')
+  const [picking, setPicking] = useState<GameId | null>(null) // jogo em que a natureza está sendo escolhida
+  const [evolution, setEvolution] = useState<Evolution | null>(null)
   const [game, setGame] = useState<GameId>(pokemon.games[0])
   const [free, setFree] = useState(DEFAULT_BUILD) // simulação de quem não está no time
   const [draft, setDraft] = useState<Build | null>(null) // barra de nível sendo arrastada
@@ -40,9 +81,17 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
     setDraft(null)
   }
 
+  // trava a rolagem da página enquanto a ficha está aberta
+  useEffect(() => {
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = overflow }
+  }, [])
+
   useEffect(() => {
     dialog.current?.showModal()
     loadDetails(pokemon.id).then(setDetails).catch((e: Error) => setError(e.message))
+    loadEvolutions(pokemon.id).then(setEvolution).catch(() => setEvolution(null))
   }, [pokemon.id])
 
   const nature = details?.natures.find((n) => n.name === natureName)
@@ -50,7 +99,18 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
   const moves = details?.moves[game]
 
   return (
-    <dialog ref={dialog} className="details" onClose={onClose}>
+    <dialog
+      ref={dialog}
+      className="details"
+      onClose={onClose}
+      onMouseDown={(e) => { pressedOutside.current = e.target === e.currentTarget && isOutside(e, e.currentTarget) }}
+      onClick={(e) => {
+        // fecha só se o clique começou e terminou fora da caixa (arrastar a barra de nível não conta)
+        if (pressedOutside.current && e.target === e.currentTarget && isOutside(e, e.currentTarget)) e.currentTarget.close()
+        pressedOutside.current = false
+      }}
+    >
+      <div className="layout">
       <header>
         <img src={spriteUrl(pokemon.id)} alt="" />
         <div>
@@ -59,9 +119,32 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
             {pokemon.types.map((t) => <span key={t} className={`type ${t}`}>{TYPE_NAMES[t]}</span>)}
           </div>
         </div>
+        <div className="add-buttons">
+          {GAME_IDS.filter((g) => pokemon.games.includes(g)).map((g) => {
+            const reason = blockReason(pokemon, g, teams[g])
+            return (
+              <button key={g} className={`add ${g}`} disabled={reason !== null || !details} title={reason ?? undefined}
+                onClick={() => setPicking(picking === g ? null : g)}>
+                {teams[g].includes(pokemon.id) ? '✓' : '+'} {GAMES[g].name}
+              </button>
+            )
+          })}
+          {picking && details && (
+            <NaturePicker
+              key={picking}
+              pokemon={pokemon}
+              game={picking}
+              natures={details.natures}
+              initial={free}
+              onConfirm={(build) => { onAdd(pokemon, picking); onBuild(picking, pokemon.id, build); setPicking(null) }}
+              onCancel={() => setPicking(null)}
+            />
+          )}
+        </div>
         <button onClick={() => dialog.current?.close()} aria-label="Fechar">✕</button>
       </header>
 
+      <div className="info">
       <div className="chips">
         {pokemon.games.map((g) => (
           <button key={g} className={game === g ? 'active' : ''} onClick={() => { commit(); setGame(g) }}>
@@ -73,9 +156,23 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
       {error && <p className="notice">{error}</p>}
       {!error && !details && <p className="notice">Carregando ficha…</p>}
 
-      {details && nature && moves && (
+      {evolution && evolution.next.length > 0 && (
+        <div className="evolutions" aria-label="Evoluções">
+          <EvolutionNode node={evolution} current={pokemon.id} />
+        </div>
+      )}
+
+      <div className="tabs" role="tablist">
+        {TABS.map(([id, name]) => (
+          <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+            {name}
+          </button>
+        ))}
+      </div>
+
+      {tab !== 'location' && details && nature && moves && (
         <>
-          <section>
+          {tab === 'status' && <section>
             <h3>Status</h3>
             <div className="controls">
               <label>
@@ -115,9 +212,9 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
               </tbody>
             </table>
             <p className="hint">Valores calculados com IV 31 e EV 0.</p>
-          </section>
+          </section>}
 
-          <section>
+          {tab === 'abilities' && <section>
             <h3>Habilidades</h3>
             {game === 'za' ? (
               <p className="hint">Legends Z-A não usa habilidades.</p>
@@ -130,9 +227,9 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
                 ))}
               </ul>
             )}
-          </section>
+          </section>}
 
-          <section>
+          {tab === 'moves' && <section>
             <h3>Golpes por nível</h3>
             {moves.byLevel.length === 0 ? (
               <p className="hint">A PokéAPI não lista golpes deste pokémon neste jogo.</p>
@@ -164,11 +261,15 @@ export function PokemonDetails({ pokemon, teams, builds, onBuild, dbError, onClo
                   </details>
                 ),
             )}
-          </section>
+          </section>}
         </>
       )}
 
-      <Location key={game} pokemon={pokemon} game={game} />
+      <div hidden={tab !== 'location'}>
+        <Location key={game} pokemon={pokemon} game={game} />
+      </div>
+      </div>
+      </div>
     </dialog>
   )
 }

@@ -2,16 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { dbFetch } from '../dbFetch'
 import { GAMES, GAME_IDS } from '../games'
 import type { GameId } from '../types'
-
-interface Item {
-  name: string
-  pocket: string
-  sprite: string
-  url: string
-  locations: Partial<Record<GameId, string>>
-}
+import { ItemDetails, type Item } from './ItemDetails'
 
 export function Items() {
+  const [selected, setSelected] = useState<Item | null>(null)
   const [items, setItems] = useState<Item[]>([])
   const [status, setStatus] = useState('Carregando itens…')
   const [search, setSearch] = useState('')
@@ -64,26 +58,18 @@ export function Items() {
       )}
       {!status && <p className="result">{visible.length} itens</p>}
 
-      <div className="items">
+      <div className="grid items">
         {visible.map((item) => (
-          <article key={item.name} className="item">
-            <header>
-              <img src={item.sprite} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-              <div>
-                <h3>{item.name}</h3>
-                <small>{item.pocket}</small>
-              </div>
-            </header>
-            {GAME_IDS.filter((id) => item.locations[id] && (!game || game === id)).map((id) => (
-              <section key={id} className={id}>
-                <h4>{GAMES[id].name}</h4>
-                <p>{item.locations[id]}</p>
-              </section>
-            ))}
-            <a href={item.url} target="_blank" rel="noreferrer">Bulbapedia</a>
+          <article key={item.name} className="card">
+            <button className="open" onClick={() => setSelected(item)} title="Ver detalhes">
+              <img className="art" src={item.sprite} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+              <h3>{item.name}</h3>
+            </button>
           </article>
         ))}
       </div>
+
+      {selected && <ItemDetails item={selected} onClose={() => setSelected(null)} />}
 
       {!status && (
         <p className="hint">

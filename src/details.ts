@@ -121,3 +121,61 @@ export function statAt(stat: string, base: number, level: number, nature: Nature
   const factor = nature.up === nature.down ? 1 : nature.up === stat ? 1.1 : nature.down === stat ? 0.9 : 1
   return Math.floor((common + 5) * factor)
 }
+
+// Descrição e efeito de um item (PokéAPI, em inglês), lidos só quando o modal do item abre.
+export async function loadItemInfo(slug: string): Promise<{ effect: string; description: string }> {
+  const data = await get(`item/${slug}`)
+  const english = (e: any) => e.language.name === 'en'
+  const clean = (text?: string) => (text ?? '').replace(/\s+/g, ' ').trim()
+  return {
+    effect: clean(data.effect_entries?.find(english)?.short_effect),
+    description: clean(data.flavor_text_entries?.filter(english).at(-1)?.text),
+  }
+}
+
+export interface Evolution {
+  id: number
+  name: string
+  how: string // como evolui a partir do estágio anterior ('' para o primeiro)
+  next: Evolution[]
+}
+
+const TRIGGERS: Record<string, string> = { trade: 'Troca', 'use-item': 'Item', 'level-up': 'Nível' }
+
+function describeEvolution(details: any[]): string {
+  const d = details?.[0]
+  if (!d) return ''
+  const parts: string[] = []
+  if (d.min_level) parts.push(`Nível ${d.min_level}`)
+  if (d.item) parts.push(title(d.item.name))
+  if (d.held_item) parts.push(`segurando ${title(d.held_item.name)}`)
+  if (d.min_happiness) parts.push('amizade alta')
+  if (d.known_move) parts.push(`sabendo ${title(d.known_move.name)}`)
+  if (d.time_of_day) parts.push(d.time_of_day === 'day' ? 'de dia' : 'de noite')
+  if (d.location) parts.push(`em ${title(d.location.name)}`)
+  if (!parts.length || d.trigger?.name === 'trade') parts.unshift(TRIGGERS[d.trigger?.name] ?? 'Especial')
+  return parts.join(', ')
+}
+
+/** Linha evolutiva completa (PokéAPI), com ramificações como a do Eevee. */
+export async function loadEvolutions(id: number): Promise<Evolution> {
+  const species = await get(`pokemon-species/${id}`)
+  const chain = await get(species.evolution_chain.url.split('/api/v2/')[1].replace(/\/$/, ''))
+  const walk = (node: any): Evolution => ({
+    id: Number(node.species.url.split('/').filter(Boolean).pop()),
+    name: title(node.species.name),
+    how: describeEvolution(node.evolution_details),
+    next: node.evolves_to.map(walk),
+  })
+  return walk(chain.chain)
+}
+
+/** Só as naturezas (para escolher ao adicionar ao time, sem carregar a ficha toda). */
+export async function loadNatures(): Promise<Nature[]> {
+  const list = await get('nature?limit=25')
+  return (await Promise.all(list.results.map((n: any) => get(`nature/${n.name}`)))).map((n: any) => ({
+    name: title(n.name),
+    up: n.increased_stat?.name ?? null,
+    down: n.decreased_stat?.name ?? null,
+  }))
+}
