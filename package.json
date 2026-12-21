@@ -1,0 +1,31 @@
+{
+  "name": "pokedex-times",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "db:setup": "node --env-file=.env server/setup.ts",
+    "db:copy": "node --env-file=.env server/copy.ts",
+    "user:add": "node --env-file=.env server/user.ts",
+    "db:bulbapedia": "node --env-file=.env server/bulbapedia.ts",
+    "db:items": "node --env-file=.env server/items.ts",
+    "db:routes": "node --env-file=.env server/routes.ts"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~5.9",
+    "vite": "^8.4.4"
+  }
+}
