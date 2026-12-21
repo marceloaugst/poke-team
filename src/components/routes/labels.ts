@@ -1,15 +1,13 @@
+import { TYPE_NAMES } from '../../../shared/pokeapi'
 import type { Rate } from './types'
 
-export const TYPE_PT: Record<string, string> = {
-  Normal: 'Normal', Fire: 'Fogo', Water: 'Água', Electric: 'Elétrico', Grass: 'Planta', Ice: 'Gelo', Fighting: 'Lutador',
-  Poison: 'Veneno', Ground: 'Terra', Flying: 'Voador', Psychic: 'Psíquico', Bug: 'Inseto', Rock: 'Pedra', Ghost: 'Fantasma',
-  Dragon: 'Dragão', Dark: 'Sombrio', Steel: 'Aço', Fairy: 'Fada',
-}
-export const TYPE_COLOR: Record<string, string> = {
-  Normal: '#9099a1', Fire: '#ff9c54', Water: '#4d90d5', Electric: '#f3d23b', Grass: '#63bb5b', Ice: '#74cec0', Fighting: '#ce416b',
-  Poison: '#ab6ac8', Ground: '#d97746', Flying: '#8fa8dd', Psychic: '#f97176', Bug: '#90c12c', Rock: '#c7b78b', Ghost: '#5269ac',
-  Dragon: '#0a6dc4', Dark: '#5a5465', Steel: '#5a8ea1', Fairy: '#ec8fe6',
-}
+// Nomes e cores de tipo vêm de um lugar só: TYPE_NAMES (shared/pokeapi.ts) e as variáveis --type-* de styles.css.
+// Aqui os tipos chegam com inicial maiúscula ("Fire"); o resto do app usa minúsculas ("fire").
+export const typeKey = (type: string) => type.toLowerCase()
+export const TYPE_PT: Record<string, string> = Object.fromEntries(
+  Object.entries(TYPE_NAMES).map(([key, name]) => [key.charAt(0).toUpperCase() + key.slice(1), name]),
+)
+export const typeColor = (type: string) => (TYPE_NAMES[typeKey(type)] ? `var(--type-${typeKey(type)})` : 'var(--muted)')
 export const BIOME_PT: Record<string, string> = {
   P: 'Pradaria', Fo: 'Floresta', T: 'Cidade', D: 'Deserto', Mo: 'Montanha', Sn: 'Neve', Sw: 'Pântano', L: 'Lago', Ri: 'Margem do rio',
   Oc: 'Oceano', U: 'Subterrâneo', Ro: 'Área rochosa', Ca: 'Caverna', Be: 'Praia', Fl: 'Campo de flores', Ba: 'Bambuzal', Ru: 'Ruínas', Mi: 'Mina', Ol: 'Olival', W: 'Terra devastada', V: 'Vulcão',

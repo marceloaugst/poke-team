@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { dbFetch } from '../../dbFetch'
 import type { Pokemon } from '../../types'
 import { TrainerModal, type TrainerRef } from './TrainerModal'
-import { TYPE_COLOR, TYPE_PT } from './labels'
+import { TYPE_PT, typeColor } from './labels'
 import { className } from './names-pt'
 import { RouteView } from './RouteView'
 import type { OpponentRef, RouteSummary } from './types'
@@ -75,7 +75,7 @@ export function Routes({ byId, onOpen }: { byId: Map<number, Pokemon>; onOpen: (
                 <strong>{r.name}</strong>
                 <small>{r.wild} encontros · {r.items} itens</small>
                 {r.gyms.map((g) => (
-                  <span key={g.id} className="gym-badge" style={{ borderColor: TYPE_COLOR[g.type] }}>★ {g.name} ({TYPE_PT[g.type] ?? g.type})</span>
+                  <span key={g.id} className="gym-badge" style={{ borderColor: typeColor(g.type) }}>★ {g.name} ({TYPE_PT[g.type] ?? g.type})</span>
                 ))}
               </button>
             </li>

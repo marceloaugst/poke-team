@@ -6,6 +6,25 @@
   --line: #e3e1ec;
   --sv: #b8321f;
   --za: #1f7a55;
+  /* cores de tipo: uma paleta só, usada no card, na ficha e nas rotas */
+  --type-normal: #9099a1;
+  --type-fire: #ff9c54;
+  --type-water: #4d90d5;
+  --type-electric: #f3d23b;
+  --type-grass: #63bb5b;
+  --type-ice: #74cec0;
+  --type-fighting: #ce416b;
+  --type-poison: #ab6ac8;
+  --type-ground: #d97746;
+  --type-flying: #8fa8dd;
+  --type-psychic: #f97176;
+  --type-bug: #90c12c;
+  --type-rock: #c7b78b;
+  --type-ghost: #5269ac;
+  --type-dragon: #0a6dc4;
+  --type-dark: #5a5465;
+  --type-steel: #5a8ea1;
+  --type-fairy: #ec8fe6;
   font-family: system-ui, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -61,13 +80,26 @@ main { padding: 20px 24px 48px; max-width: 1280px; margin: 0 auto; }
 .art { width: 110px; height: 110px; object-fit: contain; }
 .card h3 { margin: 0; font-size: 1rem; text-align: center; }
 .types { display: flex; gap: 4px; }
-.type { font-size: 0.7rem; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 99px; background: #777; }
-.normal { background: #7d7d68; } .fire { background: #d9571f; } .water { background: #3d74d6; }
-.electric { background: #a88a00; } .grass { background: #4a8c2a; } .ice { background: #2f8f97; }
-.fighting { background: #b02a24; } .poison { background: #8a358a; } .ground { background: #9c7a32; }
-.flying { background: #6f62c4; } .psychic { background: #d63a6b; } .bug { background: #77891a; }
-.rock { background: #857328; } .ghost { background: #5a4580; } .dragon { background: #5a2ee0; }
-.dark { background: #55453a; } .steel { background: #6d6d8a; } .fairy { background: #b85a80; }
+.type { font-size: 0.7rem; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 99px; background: var(--muted); }
+/* texto escuro nos tipos claros, branco nos escuros: todos com 4.5:1 ou mais */
+.type.normal { background: var(--type-normal); color: var(--ink); }
+.type.fire { background: var(--type-fire); color: var(--ink); }
+.type.water { background: var(--type-water); color: var(--ink); }
+.type.electric { background: var(--type-electric); color: var(--ink); }
+.type.grass { background: var(--type-grass); color: var(--ink); }
+.type.ice { background: var(--type-ice); color: var(--ink); }
+.type.fighting { background: var(--type-fighting); color: #fff; }
+.type.poison { background: var(--type-poison); color: var(--ink); }
+.type.ground { background: var(--type-ground); color: var(--ink); }
+.type.flying { background: var(--type-flying); color: var(--ink); }
+.type.psychic { background: var(--type-psychic); color: var(--ink); }
+.type.bug { background: var(--type-bug); color: var(--ink); }
+.type.rock { background: var(--type-rock); color: var(--ink); }
+.type.ghost { background: var(--type-ghost); color: #fff; }
+.type.dragon { background: var(--type-dragon); color: #fff; }
+.type.dark { background: var(--type-dark); color: #fff; }
+.type.steel { background: var(--type-steel); color: var(--ink); }
+.type.fairy { background: var(--type-fairy); color: var(--ink); }
 .logos { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 30px; margin-top: auto; }
 .logos img { height: 28px; width: auto; }
 .actions { display: flex; flex-direction: column; gap: 4px; width: 100%; }
@@ -175,8 +207,8 @@ tr.locked { opacity: 0.45; }
 .routes-list input[type='search'] { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
 .routes-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 80vh; overflow-y: auto; }
 .route-card { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
-.route-card small { color: #666; }
-.route-card.selected { outline: 2px solid #b8321f; }
+.route-card small { color: var(--muted); }
+.route-card.selected { outline: 2px solid var(--sv); }
 .route-card.has-gym { background: #fff7e0; border-color: #e0b84a; }
 .gym-badge { align-self: flex-start; font-size: 0.78rem; font-weight: 700; border: 2px solid; border-radius: 999px; padding: 1px 8px; background: #fff; margin-top: 2px; }
 .routes-detail { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
@@ -187,30 +219,30 @@ tr.locked { opacity: 0.45; }
 .gym-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .gym-leader { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid #e0b84a; border-radius: 999px; background: #fff7e0; font-weight: 700; cursor: pointer; }
 .mon-list, .item-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
-.mon, .route-item { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px 6px 6px; background: #fff; }
+.mon, .route-item { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px 6px 6px; background: var(--surface); }
 .mon img { width: 56px; height: 56px; object-fit: contain; flex: none; }
 .route-item img, .no-sprite { width: 32px; height: 32px; object-fit: contain; flex: none; }
-.mon small, .route-item small { display: block; color: #666; }
+.mon small, .route-item small { display: block; color: var(--muted); }
 .mon .link { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline dotted; cursor: pointer; }
 .chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 2px 0; }
-.type-chip { color: #fff; font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
+.type-chip { font-size: 0.72rem; padding: 1px 8px; }
 .tera-chip { font-size: 0.72rem; font-weight: 700; border: 1px solid #7a4ab8; color: #5a2f98; border-radius: 999px; padding: 0 8px; background: #f3ebff; }
 .rate { font-weight: 800; color: #1d6b2f; }
 .lvl { font-size: 0.8rem; color: #444; }
-.ver { font-size: 0.7rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 4px; color: #555; }
+.ver { font-size: 0.7rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 4px; color: var(--muted); }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: grid; place-items: center; z-index: 1000; padding: 16px; }
-.modal { position: relative; background: #fff; border-radius: 16px; padding: 20px; width: min(640px, 100%); max-height: 88vh; overflow-y: auto; }
+.modal { position: relative; background: var(--surface); border-radius: 16px; padding: 20px; width: min(640px, 100%); max-height: 88vh; overflow-y: auto; }
 .modal h2 { margin: 0 0 4px; }
 .modal-close { position: absolute; top: 8px; right: 12px; border: none; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .gym-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
 .team-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .team-member { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
 .team-member img { width: 72px; height: 72px; object-fit: contain; flex: none; }
-.team-member small { display: block; color: #555; }
+.team-member small { display: block; color: var(--muted); }
 @media (max-width: 800px) { .routes { grid-template-columns: 1fr; } .routes-list ul { max-height: 40vh; } }
 .game-switch { display: flex; gap: 6px; margin-bottom: 8px; }
 .game-switch button { flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; font-weight: 600; }
-.game-switch button.on { background: #1d1b2e; color: #fff; border-color: #1d1b2e; }
+.game-switch button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .royale { margin-bottom: 10px; }
 .royale h3 { font-size: 0.95rem; margin: 6px 0; }
 .royale ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: none; overflow: visible; }
