@@ -59,6 +59,12 @@ export default function App({ username, onLogout }: { username: string; onLogout
   return (
     <>
       <header className="topbar">
+        <div className="lights" aria-hidden="true">
+          <span className="lens" />
+          <span className="led red" />
+          <span className="led yellow" />
+          <span className="led green" />
+        </div>
         <h1>Pokédex Times</h1>
         <nav>
           {(Object.keys(pages) as Page[]).map((key) => (

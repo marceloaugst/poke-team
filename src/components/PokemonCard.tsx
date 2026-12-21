@@ -14,7 +14,7 @@ interface Props {
 
 export function PokemonCard({ pokemon, teams, favorite, onAdd, onToggleFavorite, onOpen }: Props) {
   return (
-    <article className="card">
+    <article className="card" style={{ '--tc': `var(--type-${pokemon.types[0]})` } as React.CSSProperties}>
       <header>
         <span className="number">#{String(pokemon.id).padStart(4, '0')}</span>
         <button
