@@ -8,6 +8,7 @@ import { Gyms } from './components/Gyms'
 import { Rivals } from './components/Rivals'
 import { Items } from './components/Items'
 import { Routes } from './components/routes/Routes'
+import { RouteMarks } from './components/routes/marks'
 import { Profile } from './components/Profile'
 import { PcBox } from './components/PcBox'
 import { TypeFilter } from './components/TypeFilter'
@@ -224,7 +225,7 @@ export default function App({ username, onLogout }: { username: string; onLogout
 
         {page === 'items' && <Items progress={progress} onSave={saveProgress} key={gameIds.join()} />}
 
-        {page === 'routes' && <Routes progress={progress} onSave={saveProgress} key={gameIds.join()} byId={byId} onOpen={setSelected} />}
+        {page === 'routes' && <RouteMarks.Provider value={{ marks, teams, setMark }}><Routes progress={progress} onSave={saveProgress} key={gameIds.join()} byId={byId} onOpen={setSelected} /></RouteMarks.Provider>}
 
         {pokemon.length > 0 && page === 'gyms' && <Gyms progress={progress} key={gameIds.join()} imported={imported} byId={byId} teams={teams} builds={builds} onOpen={setSelected} />}
         {pokemon.length > 0 && page === 'rivals' && <Rivals progress={progress} key={gameIds.join()} imported={imported} byId={byId} teams={teams} builds={builds} onOpen={setSelected} />}

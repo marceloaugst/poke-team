@@ -565,13 +565,13 @@ p.advice.bad { margin: 0; }
 .type-icon, .types .type-icon, .suggestions .type-icon { height: 20px; width: auto; vertical-align: middle; }
 .route-card.defeated:not(.selected) { background: var(--gym-tint); }
 .defeated-tag { align-self: flex-start; font-size: 0.78rem; font-weight: 700; color: #fff; background: #2f6b00; border-radius: 999px; padding: 1px 10px; }
-.card .marks { display: flex; gap: 6px; }
-.card .marks button { width: 24px; height: 24px; min-height: 0; padding: 3px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--muted); }
-.card .marks svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.card .marks .caught svg { stroke-width: 3.5; }
-.card .marks .seen.on { background: var(--ink); color: #fff; }
-.card .marks .caught.on { background: #2f8a1b; color: #fff; }
-.card .marks button:disabled { opacity: 1; cursor: default; }
+.marks { display: flex; gap: 6px; }
+.marks button { width: 24px; height: 24px; min-height: 0; padding: 3px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--muted); }
+.marks svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.marks .caught svg { stroke-width: 3.5; }
+.marks .seen.on { background: var(--ink); color: #fff; }
+.marks .caught.on { background: #2f8a1b; color: #fff; }
+.marks button:disabled { opacity: 1; cursor: default; }
 .seen-tag { font-size: 0.72rem; font-weight: 700; border: 1px solid var(--muted); border-radius: 999px; padding: 0 8px; margin-left: 6px; }
 /* 50×20 é o tamanho original */
 .type-icon, .types .type-icon, .suggestions .type-icon { width: 50px; height: 20px; object-fit: contain; }
@@ -663,3 +663,4 @@ img.type-icon { width: 50px !important; height: 20px !important; padding: 0 !imp
 .type-filter ul { display: grid; grid-template-columns: repeat(3, auto); gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
 .type-filter li button { display: grid; place-items: center; padding: 3px; border: 2px solid transparent; border-radius: 8px; background: none; box-shadow: none; }
 .type-filter li button[aria-pressed='true'] { border-color: var(--ink); background: var(--lcd-deep); }
+.mon .marks { margin-left: auto; flex: none; }
