@@ -1,13 +1,23 @@
 import { useEffect, useState } from 'react'
 import { dbFetch } from '../../dbFetch'
-import type { Pokemon } from '../../types'
+import { GAMES, isBase, useGameIds } from '../../games'
+import type { GameId, Pokemon } from '../../types'
 import { TrainerModal, type TrainerRef } from './TrainerModal'
-import { TYPE_PT, typeColor } from './labels'
+import { typeColor } from './labels'
+import { TypeChip } from './TypeChip'
 import { className } from './names-pt'
 import { RouteView } from './RouteView'
+import type { Progress } from '../../progress'
 import type { OpponentRef, RouteSummary } from './types'
 
-export function Routes({ byId, onOpen }: { byId: Map<number, Pokemon>; onOpen: (p: Pokemon) => void }) {
+interface Props {
+  byId: Map<number, Pokemon>
+  onOpen: (p: Pokemon) => void
+  progress: Partial<Record<GameId, Progress>>
+  onSave: (game: GameId, value: Progress) => void
+}
+
+export function Routes({ byId, onOpen, progress, onSave }: Props) {
   const [routes, setRoutes] = useState<RouteSummary[]>([])
   const [status, setStatus] = useState('Carregando rotas…')
   const [query, setQuery] = useState('')
@@ -15,7 +25,8 @@ export function Routes({ byId, onOpen }: { byId: Map<number, Pokemon>; onOpen: (
   const [trainer, setTrainer] = useState<TrainerRef | null>(null)
   const [opponents, setOpponents] = useState<OpponentRef[]>([])
   const [attempt, setAttempt] = useState(0)
-  const [game, setGame] = useState<'sv' | 'za'>('sv')
+  const gameIds = useGameIds()
+  const [game, setGame] = useState<GameId>(gameIds[0])
 
   useEffect(() => {
     setStatus('Carregando rotas…')
@@ -44,10 +55,13 @@ export function Routes({ byId, onOpen }: { byId: Map<number, Pokemon>; onOpen: (
     <div className="routes">
       <div className="routes-list">
         <div className="game-switch" role="group" aria-label="Jogo">
-          <button className={game === 'sv' ? 'on' : ''} aria-pressed={game === 'sv'} onClick={() => setGame('sv')}>Scarlet/Violet</button>
-          <button className={game === 'za' ? 'on' : ''} aria-pressed={game === 'za'} onClick={() => setGame('za')}>Legends Z-A</button>
+          {gameIds.includes('sv') && <button className={game === 'sv' ? 'on' : ''} aria-pressed={game === 'sv'} onClick={() => setGame('sv')}>Scarlet/Violet</button>}
+          {gameIds.includes('za') && <button className={game === 'za' ? 'on' : ''} aria-pressed={game === 'za'} onClick={() => setGame('za')}>Legends Z-A</button>}
+          {gameIds.filter((g) => !isBase(g)).map((g) => (
+            <button key={g} className={game === g ? 'on' : ''} aria-pressed={game === g} onClick={() => setGame(g)}>{GAMES[g].name}</button>
+          ))}
         </div>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={game === 'sv' ? 'Buscar rota ou líder' : 'Buscar zona'} aria-label="Buscar rota" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={game === 'za' ? 'Buscar zona' : 'Buscar rota ou líder'} aria-label="Buscar rota" />
         {status && (
           <p className="notice">
             {status} {status.startsWith('Não foi') && <button onClick={() => setAttempt((a) => a + 1)}>Tentar de novo</button>}
@@ -75,7 +89,7 @@ export function Routes({ byId, onOpen }: { byId: Map<number, Pokemon>; onOpen: (
                 <strong>{r.name}</strong>
                 <small>{r.wild} encontros · {r.items} itens</small>
                 {r.gyms.map((g) => (
-                  <span key={g.id} className="gym-badge" style={{ borderColor: typeColor(g.type) }}>★ {g.name} ({TYPE_PT[g.type] ?? g.type})</span>
+                  <span key={g.id} className="gym-badge" style={{ borderColor: typeColor(g.type) }}>★ {g.name} <TypeChip type={g.type} /></span>
                 ))}
               </button>
             </li>
@@ -85,12 +99,12 @@ export function Routes({ byId, onOpen }: { byId: Map<number, Pokemon>; onOpen: (
       <div className="routes-detail">
         {!selected && (
           <p className="hint">
-            {game === 'sv'
+            {game !== 'za'
               ? 'Escolha uma rota para ver os Pokémon, as chances de aparecer e os itens. Rotas com ginásio mostram o líder: clique nele para ver o time.'
               : 'Escolha uma zona selvagem de Lumiose City para ver os Pokémon e quando eles aparecem. Z-A não tem ginásios: os adversários do Z-A Royale ficam na lista à esquerda, e o clique abre o time.'}
           </p>
         )}
-        {selected && <RouteView id={selected} byId={byId} onOpen={onOpen} onTrainer={setTrainer} />}
+        {selected && <RouteView id={selected} byId={byId} onOpen={onOpen} onTrainer={setTrainer} progress={progress} onSave={onSave} />}
       </div>
       {trainer && <TrainerModal trainer={trainer} onClose={() => setTrainer(null)} />}
     </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadItemInfo } from '../details'
-import { GAMES, GAME_IDS } from '../games'
+import { GAMES, gameStyle, isBase, useGameIds } from '../games'
 import type { GameId } from '../types'
 
 export interface Item {
@@ -17,6 +17,7 @@ function isOutside(e: { clientX: number; clientY: number }, el: HTMLElement) {
 }
 
 export function ItemDetails({ item, onClose }: { item: Item; onClose: () => void }) {
+  const gameIds = useGameIds()
   const dialog = useRef<HTMLDialogElement>(null)
   const pressedOutside = useRef(false)
   const [info, setInfo] = useState<{ effect: string; description: string } | null>(null)
@@ -70,8 +71,8 @@ export function ItemDetails({ item, onClose }: { item: Item; onClose: () => void
           </section>
           <section>
             <h3>Onde encontrar</h3>
-            {GAME_IDS.filter((id) => item.locations[id]).map((id) => (
-              <p key={id} className={`wild ${id}`}><strong>{GAMES[id].name}</strong>{'\n'}{item.locations[id]}</p>
+            {gameIds.filter((id) => item.locations[id]).map((id) => (
+              <p key={id} className={`wild ${isBase(id) ? id : 'imported'}`} style={gameStyle(id)}><strong>{GAMES[id].name}</strong>{'\n'}{item.locations[id]}</p>
             ))}
             <a href={item.url} target="_blank" rel="noreferrer">Bulbapedia</a>
           </section>

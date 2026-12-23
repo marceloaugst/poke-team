@@ -1,4 +1,6 @@
 // Dados da ficha, lidos da PokéAPI só quando ela é aberta.
+import { TYPE_NAMES } from '../shared/pokeapi'
+import { IMPORTABLE, IMPORTABLE_IDS } from '../shared/imports'
 import type { GameId } from './types'
 
 const API = 'https://pokeapi.co/api/v2'
@@ -17,10 +19,11 @@ function get(path: string): Promise<any> {
   return request
 }
 
-const VERSION_GROUPS: Record<GameId, string[]> = {
+const VERSION_GROUPS = {
   sv: ['scarlet-violet', 'the-teal-mask', 'the-indigo-disk'],
   za: ['legends-za', 'mega-dimension'],
-}
+  ...Object.fromEntries(IMPORTABLE_IDS.map((id) => [id, [IMPORTABLE[id].versionGroup]])),
+} as Record<GameId, string[]>
 
 export const STATS = [
   ['hp', 'HP'], ['attack', 'Ataque'], ['defense', 'Defesa'],
@@ -34,23 +37,68 @@ export interface Nature {
 }
 
 export interface Move {
-  level: number
   name: string
   type: string
+  category: 'physical' | 'special' | 'status'
   power: number | null
   accuracy: number | null
   pp: number
 }
 
+export interface LevelMove extends Move {
+  level: number
+}
+
 export interface Details {
   base: Record<string, number>
   abilities: { name: string; hidden: boolean; effect: string }[]
-  moves: Record<GameId, { byLevel: Move[]; machine: string[]; egg: string[] }>
+  moves: Record<GameId, { byLevel: LevelMove[]; machine: string[]; egg: string[] }>
   natures: Nature[]
 }
 
 const title = (slug: string) =>
   slug.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ')
+
+/** Tipo, poder, precisão e PP de um golpe. */
+export async function loadMove(slug: string): Promise<Move> {
+  const data = await get(`move/${slug}`)
+  return { name: title(slug), type: data.type.name, category: data.damage_class.name, power: data.power, accuracy: data.accuracy, pp: data.pp }
+}
+
+export interface Mega {
+  id: number
+  name: string
+  types: string[]
+  base: Record<string, number>
+}
+
+/** Formas Mega da espécie (vazio para quem não tem). */
+export async function loadMegas(id: number): Promise<Mega[]> {
+  const species = await get(`pokemon-species/${id}`)
+  const forms = species.varieties.filter((v: any) => /-mega(-[xyz])?$/.test(v.pokemon.name))
+  return Promise.all(
+    forms.map(async (v: any) => {
+      const data = await get(`pokemon/${v.pokemon.name}`)
+      return {
+        id: data.id,
+        name: title(data.name),
+        types: data.types.map((t: any) => t.type.name),
+        base: Object.fromEntries(data.stats.map((s: any) => [s.stat.name, s.base_stat])),
+      }
+    }),
+  )
+}
+
+/** Multiplicador do dano que um pokémon com estes tipos recebe de cada tipo de golpe. */
+export async function loadEffectiveness(types: string[]): Promise<Record<string, number>> {
+  const result = Object.fromEntries(Object.keys(TYPE_NAMES).map((t) => [t, 1]))
+  for (const { damage_relations: d } of await Promise.all(types.map((t) => get(`type/${t}`)))) {
+    for (const { name } of d.double_damage_from) result[name] *= 2
+    for (const { name } of d.half_damage_from) result[name] *= 0.5
+    for (const { name } of d.no_damage_from) result[name] = 0
+  }
+  return result
+}
 
 export async function loadDetails(id: number): Promise<Details> {
   const [pokemon, natureList] = await Promise.all([get(`pokemon/${id}`), get('nature?limit=25')])
@@ -63,6 +111,8 @@ export async function loadDetails(id: number): Promise<Details> {
     down: n.decreased_stat?.name ?? null,
   }))
 
+  // efeitos em português; habilidade fora do arquivo aparece em inglês
+  const abilityPt: Record<string, string> = (await import('./abilities-pt.json')).default
   const abilities = await Promise.all(
     pokemon.abilities.map(async (a: any) => {
       const data = await get(`ability/${a.ability.name}`)
@@ -71,6 +121,7 @@ export async function loadDetails(id: number): Promise<Details> {
         name: title(a.ability.name),
         hidden: a.is_hidden,
         effect:
+          abilityPt[a.ability.name] ??
           data.effect_entries.find(english)?.short_effect ??
           data.flavor_text_entries.find(english)?.flavor_text ?? '',
       }
@@ -87,29 +138,24 @@ export async function loadDetails(id: number): Promise<Details> {
         const method = d.move_learn_method.name
         if (method === 'level-up') {
           levels.set(`${move.name}:${d.level_learned_at}`, { name: move.name, level: d.level_learned_at })
-        } else if (method === 'machine') machine.add(title(move.name))
-        else if (method === 'egg') egg.add(title(move.name))
+        } else if (method === 'machine') machine.add(move.name)
+        else if (method === 'egg') egg.add(move.name)
       }
     }
-    const byLevel: Move[] = await Promise.all(
-      [...levels.values()].map(async ({ name, level }) => {
-        const data = await get(`move/${name}`)
-        return {
-          level, name: title(name), type: data.type.name,
-          power: data.power, accuracy: data.accuracy, pp: data.pp,
-        }
-      }),
+    const byLevel: LevelMove[] = await Promise.all(
+      [...levels.values()].map(async ({ name, level }) => ({ ...(await loadMove(name)), level })),
     )
     byLevel.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
     return { byLevel, machine: [...machine].sort(), egg: [...egg].sort() }
   }
 
-  const [sv, za] = await Promise.all([movesFor('sv'), movesFor('za')])
+  const games = Object.keys(VERSION_GROUPS) as GameId[]
+  const moves = Object.fromEntries(await Promise.all(games.map(async (g) => [g, await movesFor(g)]))) as Details['moves']
 
   return {
     base: Object.fromEntries(pokemon.stats.map((s: any) => [s.stat.name, s.base_stat])),
     abilities,
-    moves: { sv, za },
+    moves,
     natures,
   }
 }
@@ -122,8 +168,33 @@ export function statAt(stat: string, base: number, level: number, nature: Nature
   return Math.floor((common + 5) * factor)
 }
 
-// Descrição e efeito de um item (PokéAPI, em inglês), lidos só quando o modal do item abre.
+/**
+ * Status digitado, levado para outro nível ou natureza. Do valor anotado sai o quanto o pokémon
+ * tem de IV + treino (EV/4), e a mesma fórmula é refeita no nível e na natureza novos.
+ */
+export function projectStat(
+  stat: string, base: number, value: number,
+  from: { level: number; nature: Nature }, to: { level: number; nature: Nature }, id: number,
+) {
+  if (from.level === to.level && from.nature.name === to.nature.name) return value
+  if (stat === 'hp' && id === 292) return 1
+  const factor = (nature: Nature) =>
+    stat === 'hp' || nature.up === nature.down ? 1 : nature.up === stat ? 1.1 : nature.down === stat ? 0.9 : 1
+  const flat = (level: number) => (stat === 'hp' ? level + 10 : 5)
+  // menor parcela que dá o valor anotado (a folga evita erro de arredondamento do ponto flutuante)
+  const common = stat === 'hp' ? value - flat(from.level) : Math.ceil(value / factor(from.nature) - 1e-9) - 5
+  const grown = Math.floor((common * to.level) / from.level)
+  return Math.max(1, Math.floor((grown + flat(to.level)) * factor(to.nature) + 1e-9))
+}
+
+// Descrição e efeito de um item, lidos só quando o modal abre. A PokéAPI não tem português:
+// items-pt.json traz a tradução ([descrição, efeito]); item fora dele aparece em inglês.
 export async function loadItemInfo(slug: string): Promise<{ effect: string; description: string }> {
+  const translated = (await import('./items-pt.json')).default as unknown as Record<string, [string, string]>
+  if (translated[slug]) {
+    const [description, effect] = translated[slug]
+    return { description, effect }
+  }
   const data = await get(`item/${slug}`)
   const english = (e: any) => e.language.name === 'en'
   const clean = (text?: string) => (text ?? '').replace(/\s+/g, ' ').trim()
@@ -143,7 +214,12 @@ export interface Evolution {
 const TRIGGERS: Record<string, string> = { trade: 'Troca', 'use-item': 'Item', 'level-up': 'Nível' }
 
 function describeEvolution(details: any[]): string {
-  const d = details?.[0]
+  // a PokéAPI lista um método por jogo, do mais antigo ao mais novo: vale o de SV/Z-A,
+  // senão o padrão atual (ex.: Leafeon é Leaf Stone, não mais Eterna Forest)
+  const games = [...VERSION_GROUPS.sv, ...VERSION_GROUPS.za]
+  const d = details?.find((e) => games.includes(e.version_group?.name))
+    ?? details?.find((e) => e.is_default)
+    ?? details?.[0]
   if (!d) return ''
   const parts: string[] = []
   if (d.min_level) parts.push(`Nível ${d.min_level}`)
@@ -151,6 +227,7 @@ function describeEvolution(details: any[]): string {
   if (d.held_item) parts.push(`segurando ${title(d.held_item.name)}`)
   if (d.min_happiness) parts.push('amizade alta')
   if (d.known_move) parts.push(`sabendo ${title(d.known_move.name)}`)
+  if (d.known_move_type) parts.push(`sabendo um golpe do tipo ${TYPE_NAMES[d.known_move_type.name as keyof typeof TYPE_NAMES]}`)
   if (d.time_of_day) parts.push(d.time_of_day === 'day' ? 'de dia' : 'de noite')
   if (d.location) parts.push(`em ${title(d.location.name)}`)
   if (!parts.length || d.trigger?.name === 'trade') parts.unshift(TRIGGERS[d.trigger?.name] ?? 'Especial')
@@ -168,6 +245,12 @@ export async function loadEvolutions(id: number): Promise<Evolution> {
     next: node.evolves_to.map(walk),
   })
   return walk(chain.chain)
+}
+
+/** Só os status base (para avaliar a natureza no card do time). */
+export async function loadBase(id: number): Promise<Record<string, number>> {
+  const data = await get(`pokemon/${id}`)
+  return Object.fromEntries(data.stats.map((s: any) => [s.stat.name, s.base_stat]))
 }
 
 /** Só as naturezas (para escolher ao adicionar ao time, sem carregar a ficha toda). */

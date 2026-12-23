@@ -1,6 +1,10 @@
 // Leitura da PokéAPI, usada pelo navegador (src/api.ts) e pela carga do banco (server/setup.ts).
 
-export type GameId = 'sv' | 'za'
+import type { ImportedGameId } from './imports.ts'
+
+/** jogos que já vêm no app */
+export type BaseGameId = 'sv' | 'za'
+export type GameId = BaseGameId | ImportedGameId
 
 export interface Pokemon {
   id: number
@@ -9,7 +13,7 @@ export interface Pokemon {
   games: GameId[]
 }
 
-export const POKEDEXES: Record<GameId, string[]> = {
+export const POKEDEXES: Record<BaseGameId, string[]> = {
   sv: ['paldea', 'kitakami', 'blueberry'],
   za: ['lumiose-city', 'hyperspace'],
 }
@@ -43,7 +47,7 @@ async function getJson<T>(path: string): Promise<T> {
 }
 
 /** Os 18 endpoints de tipo cobrem todos os pokémon sem precisar de uma requisição por pokémon. */
-async function fetchTypes(): Promise<Map<number, string[]>> {
+export async function fetchTypes(): Promise<Map<number, string[]>> {
   const names = Object.keys(TYPE_NAMES)
   const responses = await Promise.all(names.map((n) => getJson<TypeResponse>(`type/${n}`)))
   const types = new Map<number, string[]>()
@@ -59,7 +63,7 @@ async function fetchTypes(): Promise<Map<number, string[]>> {
 }
 
 export async function fetchPokemon(): Promise<Pokemon[]> {
-  const dexRequests = (Object.keys(POKEDEXES) as GameId[]).flatMap((game) =>
+  const dexRequests = (Object.keys(POKEDEXES) as BaseGameId[]).flatMap((game) =>
     POKEDEXES[game].map(async (dex) => ({
       game,
       response: await getJson<PokedexResponse>(`pokedex/${dex}`),

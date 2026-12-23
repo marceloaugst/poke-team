@@ -119,7 +119,7 @@ export const MOVES_PT: Record<string, string> = {
  "Luster Purge": "Purga de Esplendor",
  "Magical Leaf": "Folha Mágica",
  "Mega Drain": "Megadreno",
- "Megahorn": "Megachifre<!--",
+ "Megahorn": "Megachifre",
  "Mirror Coat": "Casaco Espelhado",
  "Moonblast": "Explosão Lunar",
  "Mud Shot": "Tiro de Lama",

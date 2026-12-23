@@ -9,8 +9,19 @@ import type { TrainerRef } from './TrainerModal'
 import { WildSv } from './WildSv'
 import { WildZa } from './WildZa'
 import type { RouteDetail, Wild, ZaWild } from './types'
+import { NO_PROGRESS, type Progress } from '../../progress'
+import type { GameId } from '../../types'
 
-export function RouteView({ id, byId, onOpen, onTrainer }: { id: string; byId: Map<number, Pokemon>; onOpen: (p: Pokemon) => void; onTrainer: (trainer: TrainerRef) => void }) {
+interface Props {
+  id: string
+  byId: Map<number, Pokemon>
+  onOpen: (p: Pokemon) => void
+  onTrainer: (trainer: TrainerRef) => void
+  progress: Partial<Record<GameId, Progress>>
+  onSave: (game: GameId, value: Progress) => void
+}
+
+export function RouteView({ id, byId, onOpen, onTrainer, progress, onSave }: Props) {
   const [route, setRoute] = useState<RouteDetail | null>(null)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -46,7 +57,7 @@ export function RouteView({ id, byId, onOpen, onTrainer }: { id: string; byId: M
                 <div className="chips-row">
                   {s.types.map((t) => <TypeChip key={t} type={t} />)}
                   {s.level > 0 && <span className="lvl">Nv. {s.level}</span>}
-                  {s.tera && <span className="tera-chip">Tera: {TYPE_PT[s.tera] ?? s.tera}</span>}
+                  {s.tera && <span className="tera-chip">Tera: <TypeChip type={s.tera} /></span>}
                 </div>
                 {s.note && <small>{specialNote(s.note)}</small>}
               </Mon>
@@ -64,7 +75,7 @@ export function RouteView({ id, byId, onOpen, onTrainer }: { id: string; byId: M
                 <div className="chips-row">
                   {t.types.map((x) => <TypeChip key={x} type={x} />)}
                   <span className="lvl">Nv. {t.levels}</span>
-                  {t.tera && <span className="tera-chip">Tera: {TYPE_PT[t.tera] ?? t.tera}</span>}
+                  {t.tera && <span className="tera-chip">Tera: <TypeChip type={t.tera} /></span>}
                 </div>
                 {t.where && t.where !== 'Fixed' && <small>{t.where}</small>}
               </Mon>
@@ -102,17 +113,34 @@ export function RouteView({ id, byId, onOpen, onTrainer }: { id: string; byId: M
         <h3>Itens ({route.items.length})</h3>
         {!route.items.length && <p className="hint">Nenhum item listado.</p>}
         <ul className="item-list">
-          {route.items.map((item, i) => (
-            <li key={i} className="route-item">
+          {route.items.map((item, i) => {
+            // itens repetidos na mesma rota são marcados um a um
+            const twin = route.items.slice(0, i).filter((other) => other.name === item.name && other.note === item.note).length
+            const key = `${route.id}|${item.name}|${twin}|${item.note}`.slice(0, 200)
+            const mine = progress[route.game] ?? NO_PROGRESS
+            const picked = mine.items?.includes(key) ?? false
+            const toggle = () => onSave(route.game, { ...mine, items: picked ? mine.items!.filter((k) => k !== key) : [...(mine.items ?? []), key] })
+            return (
+            <li
+              key={i}
+              className={picked ? 'route-item pickable picked' : 'route-item pickable'}
+              role="button"
+              tabIndex={0}
+              aria-pressed={picked}
+              onClick={toggle}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } }}
+            >
               {item.sprite ? <img src={item.sprite} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} /> : <span className="no-sprite" />}
               <div>
                 <strong>{itemName(item.name)}{item.qty > 1 ? ` ×${item.qty}` : ''}</strong>
                 {item.hidden && <span className="ver">oculto</span>}
                 {versionTag(item.scarlet, item.violet) && <span className="ver">{versionTag(item.scarlet, item.violet)}</span>}
                 {item.note && <small>{itemNote(item.note)}</small>}
+                {picked && <span className="defeated-tag">✓ Pego</span>}
               </div>
             </li>
-          ))}
+            )
+          })}
         </ul>
       </section>
 

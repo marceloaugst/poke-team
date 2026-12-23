@@ -1,6 +1,6 @@
 // Leitura da seção "Game locations" da Bulbapedia (API do MediaWiki). Usada por server/bulbapedia.ts.
 // Conteúdo da Bulbapedia: CC BY-NC-SA 2.5 (https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights).
-import type { GameId } from './pokeapi.ts'
+import type { BaseGameId as GameId } from './pokeapi.ts'
 
 const API = 'https://bulbapedia.bulbagarden.net/w/api.php'
 const USER_AGENT = 'pokedex-times-personal-project/1.0'

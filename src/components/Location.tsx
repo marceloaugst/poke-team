@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { dbFetch } from '../dbFetch'
+import { gameStyle, isBase } from '../games'
 import type { GameId, Pokemon } from '../types'
 
 export function Location({ pokemon, game }: { pokemon: Pokemon; game: GameId }) {
@@ -39,7 +40,7 @@ export function Location({ pokemon, game }: { pokemon: Pokemon; game: GameId }) 
     <section>
       <h3>Onde encontrar</h3>
       {wild ? (
-        <p className={`wild ${game}`}>{wild.text}</p>
+        <p className={`wild ${isBase(game) ? game : 'imported'}`} style={gameStyle(game)}>{wild.text}</p>
       ) : (
         <p className="hint">
           Sem dados da Bulbapedia para este jogo. Consulte na{' '}

@@ -1,1 +1,1 @@
-export type { GameId, Pokemon } from '../shared/pokeapi'
+export type { BaseGameId, GameId, Pokemon } from '../shared/pokeapi'

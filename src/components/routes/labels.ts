@@ -18,6 +18,7 @@ export const sprite = (dex: number) => `https://raw.githubusercontent.com/PokeAP
 
 export function rateText(rate: Rate) {
   const base = rate.all ?? rate.base
+  if (base === undefined && !TIMES.some(([key]) => rate[key] !== undefined)) return ''
   const head = base === undefined ? '?' : `${base}%`
   const extras = TIMES.filter(([key]) => rate[key] !== undefined && rate[key] !== base).map(([key, label]) =>
     rate[key] === 0 ? `não à ${label === 'dia' ? 'dia' : label}` : `${label} ${rate[key]}%`)

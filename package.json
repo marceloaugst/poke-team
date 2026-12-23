@@ -12,7 +12,9 @@
     "user:add": "node --env-file=.env server/user.ts",
     "db:bulbapedia": "node --env-file=.env server/bulbapedia.ts",
     "db:items": "node --env-file=.env server/items.ts",
-    "db:routes": "node --env-file=.env server/routes.ts"
+    "db:routes": "node --env-file=.env server/routes.ts",
+    "data:gyms": "node server/gyms.ts",
+    "data:rivals": "node server/rivals.ts"
   },
   "dependencies": {
     "pg": "^8.23.1",

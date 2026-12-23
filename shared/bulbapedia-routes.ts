@@ -63,7 +63,7 @@ export function section(raw: string, title: string): string {
 }
 
 /** templates "{{nome|...}}" com chaves balanceadas, em qualquer número de linhas */
-function templates(text: string, name: string): string[] {
+export function templates(text: string, name: string): string[] {
   const out: string[] = []
   const start = new RegExp(`\\{\\{\\s*${name}\\s*(?=[|\\n}])`, 'gi')
   for (let m = start.exec(text); m; m = start.exec(text)) {
@@ -79,7 +79,7 @@ function templates(text: string, name: string): string[] {
   return out
 }
 
-const kv = (parts: string[]): { named: Record<string, string>; positional: string[] } => {
+export const kv = (parts: string[]): { named: Record<string, string>; positional: string[] } => {
   const named: Record<string, string> = {}
   const positional: string[] = []
   for (const raw of parts) {
@@ -144,13 +144,16 @@ export function parseFixed(wikitext: string, title = 'Fixed encounters'): FixedE
 /** Pokémon Terastalizados fixos no mundo */
 export const parseTera = (wikitext: string) => parseFixed(wikitext, 'Terastallized encounters')
 
+/** "14", ou um por dificuldade: "{{tt|10|Easy Mode}}/{{tt|11|Normal Mode}}" (vale o Normal) */
+const levelOf = (raw = '') => Number(/\{\{tt\|(\d+)\|Normal/.exec(raw)?.[1] ?? /\d+/.exec(raw)?.[0] ?? 0)
+
 /** {{Pokémon|...}} de times e de encontros especiais */
 export function parsePartyMembers(text: string): PartyMember[] {
   return templates(text, 'Pok[ée]mon').map((inner) => {
     const { named } = kv(splitParams(inner).slice(1))
     const moves = [named.move1, named.move2, named.move3, named.move4].filter(Boolean).map((m) => cleanWikitext(m))
     return {
-      dex: dexOf(named.ndex ?? ''), name: cleanWikitext(named.pokemon ?? ''), level: Number(named.level) || 0,
+      dex: dexOf(named.ndex ?? ''), name: cleanWikitext(named.pokemon ?? ''), level: levelOf(named.level),
       types: typesOf(named), tera: cap(named.tera), ability: cleanWikitext(named.ability ?? ''), moves, gender: named.gender ?? '',
     }
   }).filter((p) => p.name)

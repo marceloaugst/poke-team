@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_BUILD, type Build } from '../../shared/build'
 import { STATS, loadNatures, type Nature } from '../details'
-import { GAMES } from '../games'
+import { GAMES, gameStyle, isBase } from '../games'
 import type { GameId, Pokemon } from '../types'
 
 const statName = (stat: string | null) => STATS.find(([key]) => key === stat)?.[1]
@@ -36,7 +36,7 @@ export function NaturePicker({ pokemon, game, natures, initial = DEFAULT_BUILD, 
         <input type="range" min={1} max={100} value={level} onChange={(e) => setLevel(Number(e.target.value))} />
       </label>
       <div>
-        <button className={`add ${game}`} onClick={() => onConfirm({ level, nature })}>Adicionar</button>
+        <button className={`add ${isBase(game) ? game : 'imported'}`} style={gameStyle(game)} onClick={() => onConfirm({ level, nature })}>Adicionar</button>
         <button onClick={onCancel}>Cancelar</button>
       </div>
     </div>

@@ -60,6 +60,12 @@ ALTER TABLE team_members
   ADD COLUMN IF NOT EXISTS nature text NOT NULL DEFAULT 'Hardy'
     CHECK (nature IN ('Hardy', 'Lonely', 'Brave', 'Adamant', 'Naughty', 'Bold', 'Docile', 'Relaxed', 'Impish', 'Lax', 'Timid', 'Hasty', 'Serious', 'Jolly', 'Naive', 'Modest', 'Mild', 'Quiet', 'Bashful', 'Rash', 'Calm', 'Gentle', 'Sassy', 'Careful', 'Quirky'));
 
+-- status digitados pelo usuário: { level, values }; NULL = calculados
+ALTER TABLE team_members ADD COLUMN IF NOT EXISTS stats jsonb;
+
+-- golpes escolhidos por slot (4 posições, null = ideal); NULL = todos ideais
+ALTER TABLE team_members ADD COLUMN IF NOT EXISTS moves jsonb;
+
 -- "user" é palavra reservada no PostgreSQL, por isso a tabela se chama users
 CREATE TABLE IF NOT EXISTS users (
   id              integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -144,6 +150,16 @@ CREATE TABLE IF NOT EXISTS gym_leaders (
   team      jsonb NOT NULL DEFAULT '[]'
 );
 
+-- jogos importados pelo botão "Importar": { dex, routes, items, gyms }
+CREATE TABLE IF NOT EXISTS imported_games (
+  user_id     integer     NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  game_id     text        NOT NULL REFERENCES games (id),
+  data        jsonb       NOT NULL DEFAULT '{}',
+  ready       boolean     NOT NULL DEFAULT false,
+  imported_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, game_id)
+);
+
 -- Adversários do Z-A Royale (Legends: Z-A), um por rank
 CREATE TABLE IF NOT EXISTS royale_opponents (
   id         text PRIMARY KEY,
@@ -155,3 +171,29 @@ CREATE TABLE IF NOT EXISTS royale_opponents (
   sort       integer NOT NULL,
   team       jsonb NOT NULL DEFAULT '[]'
 );
+
+-- progresso no perfil: cidade atual e insígnias de cada jogo
+CREATE TABLE IF NOT EXISTS game_progress (
+  user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  game_id text    NOT NULL,
+  city    text    NOT NULL DEFAULT '',
+  badges  jsonb   NOT NULL DEFAULT '[]',
+  PRIMARY KEY (user_id, game_id)
+);
+
+ALTER TABLE game_progress ADD COLUMN IF NOT EXISTS starter integer;
+
+-- pokémon vistos e capturados em cada jogo
+CREATE TABLE IF NOT EXISTS pokemon_marks (
+  user_id    integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  game_id    text    NOT NULL,
+  pokemon_id integer NOT NULL,
+  status     text    NOT NULL CHECK (status IN ('seen', 'caught')),
+  PRIMARY KEY (user_id, game_id, pokemon_id)
+);
+
+-- o PC guarda nível, natureza, status e golpes de quem saiu do time
+ALTER TABLE pokemon_marks ADD COLUMN IF NOT EXISTS build jsonb;
+
+-- itens das rotas já pegos
+ALTER TABLE game_progress ADD COLUMN IF NOT EXISTS items jsonb NOT NULL DEFAULT '[]';

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { TEAM_SIZE, otherGame } from './games'
+import { ALL_GAMES, TEAM_SIZE, otherGame } from './games'
 import { dbFetch } from './dbFetch'
 import { DEFAULT_BUILD, type Build } from '../shared/build'
 import type { GameId, Pokemon } from './types'
@@ -12,20 +12,21 @@ interface Collection {
   favorites: number[]
 }
 
-const EMPTY: Collection = { teams: { sv: [], za: [] }, builds: { sv: {}, za: {} }, favorites: [] }
+const perGame = <T,>(value: () => T) => Object.fromEntries(ALL_GAMES.map((g) => [g, value()])) as Record<GameId, T>
+const EMPTY: Collection = { teams: perGame<number[]>(() => []), builds: perGame(() => ({})), favorites: [] }
 
 /** Times e favoritos que ficaram no navegador antes de existir o banco. */
 function readLocal(): Collection | null {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
-    if (saved?.teams?.sv && saved.teams.za && saved.favorites) return { ...EMPTY, ...saved }
+    if (saved?.teams?.sv && saved.teams.za && saved.favorites) return { ...EMPTY, ...saved, teams: { ...EMPTY.teams, ...saved.teams }, builds: { ...EMPTY.builds, ...saved.builds } }
   } catch {
     // dado corrompido: ignora
   }
   return null
 }
 
-const isEmpty = (c: Collection) => !c.teams.sv.length && !c.teams.za.length && !c.favorites.length
+const isEmpty = (c: Collection) => ALL_GAMES.every((g) => !c.teams[g].length) && !c.favorites.length
 
 async function request(init?: RequestInit) {
   const response = await dbFetch('/api/collection', init)
@@ -112,7 +113,7 @@ export function useCollection() {
   const move = (pokemon: Pokemon, from: GameId) =>
     setCollection((c) => {
       const to = otherGame(from)
-      if (blockReason(pokemon, to, c.teams[to])) return c
+      if (!to || blockReason(pokemon, to, c.teams[to])) return c
       const teams = { ...c.teams }
       teams[from] = c.teams[from].filter((x) => x !== pokemon.id)
       teams[to] = [...c.teams[to], pokemon.id]
@@ -121,8 +122,25 @@ export function useCollection() {
       return { ...c, teams, builds }
     })
 
+  /** troca o pokémon pela evolução, no mesmo lugar do time */
+  const evolve = (game: GameId, from: number, to: number) =>
+    setCollection((c) => {
+      if (!c.teams[game].includes(from) || c.teams[game].includes(to)) return c
+      // os status digitados eram da forma anterior: voltam a ser calculados
+      const { stats: _, ...build } = c.builds[game][from] ?? DEFAULT_BUILD
+      return {
+        ...c,
+        teams: { ...c.teams, [game]: c.teams[game].map((id) => (id === from ? to : id)) },
+        builds: { ...c.builds, [game]: { ...c.builds[game], [from]: DEFAULT_BUILD, [to]: build } },
+      }
+    })
+
   const setBuild = (game: GameId, id: number, build: Build) =>
     setCollection((c) => ({ ...c, builds: { ...c.builds, [game]: { ...c.builds[game], [id]: build } } }))
+
+  /** esvazia o time de um jogo excluído */
+  const clearGame = (game: GameId) =>
+    setCollection((c) => ({ ...c, teams: { ...c.teams, [game]: [] }, builds: { ...c.builds, [game]: {} } }))
 
   const toggleFavorite = (id: number) =>
     setCollection((c) => ({
@@ -132,5 +150,5 @@ export function useCollection() {
         : [...c.favorites, id],
     }))
 
-  return { ...collection, add, remove, move, toggleFavorite, setBuild, dbError, retry }
+  return { ...collection, add, remove, move, clearGame, toggleFavorite, setBuild, evolve, dbError, retry }
 }

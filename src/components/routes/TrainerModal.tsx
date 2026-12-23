@@ -57,7 +57,7 @@ export function TrainerModal({ trainer, onClose }: { trainer: TrainerRef; onClos
                     <strong>{m.name}</strong> <span className="lvl">Nv. {m.level}</span>
                     <div className="chips-row">
                       {m.types.map((t) => <TypeChip key={t} type={t} />)}
-                      {m.tera && <span className="tera-chip" title="Terastaliza neste tipo">Tera: {TYPE_PT[m.tera] ?? m.tera}</span>}
+                      {m.tera && <span className="tera-chip" title="Terastaliza neste tipo">Tera: <TypeChip type={m.tera} /></span>}
                     </div>
                     {m.ability && <small>Habilidade: {abilityName(m.ability)}</small>}
                     {m.moves.length > 0 && <small className="moves">Golpes: {m.moves.map(moveName).join(', ')}</small>}

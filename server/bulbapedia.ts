@@ -2,6 +2,7 @@
 //   npm run db:bulbapedia                    importa todos
 //   npm run db:bulbapedia -- --dry           só mostra o que seria gravado (não usa o banco)
 //   npm run db:bulbapedia -- --only=Pikachu,Chikorita
+import type { BaseGameId } from '../shared/pokeapi.ts'
 import { readFile } from 'node:fs/promises'
 import { fetchPokemon } from '../shared/pokeapi.ts'
 import { fetchGameLocations, pageUrl, parseAvailability } from '../shared/bulbapedia.ts'
@@ -50,7 +51,7 @@ async function worker() {
       if (!found) { missing.push(p.name); continue }
       const locations = parseAvailability(found.wikitext)
       for (const game of p.games) {
-        const text = locations[game]
+        const text = locations[game as BaseGameId]
         if (!text) continue
         if (dry) console.log(`\n#${p.id} ${p.name} [${game}]\n${text}`)
         else {

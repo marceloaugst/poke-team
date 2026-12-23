@@ -1,0 +1,2252 @@
+{
+ "sv": [
+  {
+   "id": "cortondo",
+   "order": 1,
+   "town": "Cortondo",
+   "leader": "Katy",
+   "type": "Bug",
+   "trainers": [
+    {
+     "name": "Esmeralda",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 402,
+       "name": "Kricketune",
+       "level": 13
+      }
+     ]
+    },
+    {
+     "name": "Antonio",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 48,
+       "name": "Venonat",
+       "level": 13
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 919,
+     "name": "Nymble",
+     "level": 14,
+     "types": [
+      "Bug"
+     ],
+     "tera": "",
+     "ability": "Swarm",
+     "moves": [
+      "Struggle Bug",
+      "Double Kick"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 917,
+     "name": "Tarountula",
+     "level": 14,
+     "types": [
+      "Bug"
+     ],
+     "tera": "",
+     "ability": "Insomnia",
+     "moves": [
+      "Bug Bite",
+      "Assurance"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 216,
+     "name": "Teddiursa",
+     "level": 15,
+     "types": [
+      "Normal"
+     ],
+     "tera": "Bug",
+     "ability": "Pickup",
+     "moves": [
+      "Fury Cutter",
+      "Fury Swipes"
+     ],
+     "gender": "female"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 920,
+     "name": "Lokix",
+     "level": 65,
+     "types": [
+      "Bug",
+      "Dark"
+     ],
+     "tera": "",
+     "ability": "Swarm",
+     "moves": [
+      "Axe Kick",
+      "Sucker Punch",
+      "Lunge",
+      "Bounce"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 205,
+     "name": "Forretress",
+     "level": 65,
+     "types": [
+      "Bug",
+      "Steel"
+     ],
+     "tera": "",
+     "ability": "Sturdy",
+     "moves": [
+      "Bug Bite",
+      "Gyro Ball",
+      "Curse",
+      "Stone Edge"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 918,
+     "name": "Spidops",
+     "level": 65,
+     "types": [
+      "Bug"
+     ],
+     "tera": "",
+     "ability": "Insomnia",
+     "moves": [
+      "Skitter Smack",
+      "Throat Chop",
+      "Brick Break",
+      "Silk Trap"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 214,
+     "name": "Heracross",
+     "level": 65,
+     "types": [
+      "Bug",
+      "Fighting"
+     ],
+     "tera": "",
+     "ability": "Swarm",
+     "moves": [
+      "Megahorn",
+      "Close Combat",
+      "Stone Edge",
+      "Night Slash"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 217,
+     "name": "Ursaring",
+     "level": 66,
+     "types": [
+      "Normal"
+     ],
+     "tera": "Bug",
+     "ability": "Guts",
+     "moves": [
+      "Fury Cutter",
+      "High Horsepower",
+      "Play Rough",
+      "Crunch"
+     ],
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "id": "artazon",
+   "order": 2,
+   "town": "Artazon",
+   "leader": "Brassius",
+   "type": "Grass",
+   "trainers": [
+    {
+     "name": "Sunflora escondida",
+     "className": "Teste do ginásio",
+     "team": [
+      {
+       "dex": 192,
+       "name": "Sunflora",
+       "level": 14,
+       "types": [
+        "Grass"
+       ],
+       "tera": "",
+       "ability": "Chlorophyll",
+       "moves": [
+        "Growth",
+        "Ingrain",
+        "Absorb",
+        "Mega Drain"
+       ],
+       "gender": "female"
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 548,
+     "name": "Petilil",
+     "level": 16,
+     "types": [
+      "Grass"
+     ],
+     "tera": "",
+     "ability": "Own Tempo",
+     "moves": [
+      "Sleep Powder",
+      "Mega Drain"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 928,
+     "name": "Smoliv",
+     "level": 16,
+     "types": [
+      "Grass",
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Early Bird",
+     "moves": [
+      "Tackle",
+      "Razor Leaf"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 185,
+     "name": "Sudowoodo",
+     "level": 17,
+     "types": [
+      "Rock"
+     ],
+     "tera": "Grass",
+     "ability": "Sturdy",
+     "moves": [
+      "Trailblaze",
+      "Rock Throw"
+     ],
+     "gender": "male"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 549,
+     "name": "Lilligant",
+     "level": 65,
+     "types": [
+      "Grass"
+     ],
+     "tera": "",
+     "ability": "Own Tempo",
+     "moves": [
+      "Petal Blizzard",
+      "Light Screen",
+      "Quiver Dance",
+      "Hyper Beam"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 286,
+     "name": "Breloom",
+     "level": 65,
+     "types": [
+      "Grass",
+      "Fighting"
+     ],
+     "tera": "",
+     "ability": "Effect Spore",
+     "moves": [
+      "Mach Punch",
+      "Seed Bomb",
+      "Spore",
+      "Thunder Punch"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 763,
+     "name": "Tsareena",
+     "level": 65,
+     "types": [
+      "Grass"
+     ],
+     "tera": "",
+     "ability": "Queenly Majesty",
+     "moves": [
+      "Trop Kick",
+      "High Jump Kick",
+      "Play Rough",
+      "Zen Headbutt"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 930,
+     "name": "Arboliva",
+     "level": 65,
+     "types": [
+      "Grass",
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Seed Sower",
+     "moves": [
+      "Terrain Pulse",
+      "Energy Ball",
+      "Leech Seed",
+      "Grassy Terrain"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 185,
+     "name": "Sudowoodo",
+     "level": 66,
+     "types": [
+      "Rock"
+     ],
+     "tera": "Grass",
+     "ability": "Sturdy",
+     "moves": [
+      "Trailblaze",
+      "Stone Edge",
+      "Fire Punch",
+      "Ice Punch"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "levincia",
+   "order": 3,
+   "town": "Levincia",
+   "leader": "Iono",
+   "type": "Electric",
+   "trainers": [
+    {
+     "name": "Marti",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 404,
+       "name": "Luxio",
+       "level": 22
+      }
+     ]
+    },
+    {
+     "name": "Michael",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 602,
+       "name": "Tynamo",
+       "level": 22
+      },
+      {
+       "dex": 180,
+       "name": "Flaaffy",
+       "level": 22
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 940,
+     "name": "Wattrel",
+     "level": 23,
+     "types": [
+      "Electric",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "Wind Power",
+     "moves": [
+      "Pluck",
+      "Quick Attack",
+      "Spark"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 939,
+     "name": "Bellibolt",
+     "level": 23,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "Electromorphosis",
+     "moves": [
+      "Water Gun",
+      "Spark"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 404,
+     "name": "Luxio",
+     "level": 23,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "Intimidate",
+     "moves": [
+      "Spark",
+      "Bite"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 429,
+     "name": "Mismagius",
+     "level": 24,
+     "types": [
+      "Ghost"
+     ],
+     "tera": "Electric",
+     "ability": "Levitate",
+     "moves": [
+      "Charge Beam",
+      "Hex",
+      "Confuse Ray"
+     ],
+     "gender": "female"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 941,
+     "name": "Kilowattrel",
+     "level": 65,
+     "types": [
+      "Electric",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "Wind Power",
+     "moves": [
+      "Hurricane",
+      "Quick Attack",
+      "Discharge",
+      "Tailwind"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 939,
+     "name": "Bellibolt",
+     "level": 65,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "Electromorphosis",
+     "moves": [
+      "Water Pulse",
+      "Thunder",
+      "Reflect",
+      "Sucker Punch"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 101,
+     "name": "Electrode",
+     "level": 65,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "Static",
+     "moves": [
+      "Foul Play",
+      "Electric Terrain",
+      "Discharge",
+      "Sucker Punch"
+     ],
+     "gender": "none"
+    },
+    {
+     "dex": 405,
+     "name": "Luxray",
+     "level": 65,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "Intimidate",
+     "moves": [
+      "Crunch",
+      "Wild Charge",
+      "Psychic Fangs",
+      "Ice Fang"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 429,
+     "name": "Mismagius",
+     "level": 66,
+     "types": [
+      "Ghost"
+     ],
+     "tera": "Electric",
+     "ability": "Levitate",
+     "moves": [
+      "Charge Beam",
+      "Shadow Ball",
+      "Mystical Fire",
+      "Dazzling Gleam"
+     ],
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "id": "cascarrafa",
+   "order": 4,
+   "town": "Cascarrafa",
+   "leader": "Kofu",
+   "type": "Water",
+   "trainers": [
+    {
+     "name": "Hugo",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 419,
+       "name": "Floatzel",
+       "level": 28
+      },
+      {
+       "dex": 692,
+       "name": "Clauncher",
+       "level": 28
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 976,
+     "name": "Veluza",
+     "level": 29,
+     "types": [
+      "Water",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "Mold Breaker",
+     "moves": [
+      "Slash",
+      "Pluck",
+      "Aqua Cutter"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 961,
+     "name": "Wugtrio",
+     "level": 29,
+     "types": [
+      "Water"
+     ],
+     "tera": "",
+     "ability": "Gooey",
+     "moves": [
+      "Mud-Slap",
+      "Water Pulse",
+      "Headbutt"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 740,
+     "name": "Crabominable",
+     "level": 30,
+     "types": [
+      "Fighting",
+      "Ice"
+     ],
+     "tera": "Water",
+     "ability": "Iron Fist",
+     "moves": [
+      "Crabhammer",
+      "Rock Smash",
+      "Slam"
+     ],
+     "gender": "male"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 976,
+     "name": "Veluza",
+     "level": 65,
+     "types": [
+      "Water",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "Mold Breaker",
+     "moves": [
+      "Aqua Jet",
+      "Aqua Cutter",
+      "Psycho Cut",
+      "Night Slash"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 279,
+     "name": "Pelipper",
+     "level": 65,
+     "types": [
+      "Water",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "Drizzle",
+     "moves": [
+      "Hurricane",
+      "Surf",
+      "Blizzard",
+      "Quick Attack"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 961,
+     "name": "Wugtrio",
+     "level": 65,
+     "types": [
+      "Water"
+     ],
+     "tera": "",
+     "ability": "Gooey",
+     "moves": [
+      "Triple Dive",
+      "Throat Chop",
+      "Sucker Punch",
+      "Stomping Tantrum"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 693,
+     "name": "Clawitzer",
+     "level": 65,
+     "types": [
+      "Water"
+     ],
+     "tera": "",
+     "ability": "Mega Launcher",
+     "moves": [
+      "Water Pulse",
+      "Dark Pulse",
+      "Dragon Pulse",
+      "Aura Sphere"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 740,
+     "name": "Crabominable",
+     "level": 66,
+     "types": [
+      "Fighting",
+      "Ice"
+     ],
+     "tera": "Water",
+     "ability": "Iron Fist",
+     "moves": [
+      "Crabhammer",
+      "Ice Hammer",
+      "Zen Headbutt",
+      "Close Combat"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "medali",
+   "order": 5,
+   "town": "Medali",
+   "leader": "Larry",
+   "type": "Normal",
+   "trainers": [
+    {
+     "name": "Santiago",
+     "className": "Student",
+     "team": [
+      {
+       "dex": 206,
+       "name": "Dunsparce",
+       "level": 34
+      }
+     ]
+    },
+    {
+     "name": "Gisela",
+     "className": "Student",
+     "team": [
+      {
+       "dex": 217,
+       "name": "Ursaring",
+       "level": 34
+      }
+     ]
+    },
+    {
+     "name": "Adara",
+     "className": "Student",
+     "team": [
+      {
+       "dex": 735,
+       "name": "Gumshoos",
+       "level": 34
+      },
+      {
+       "dex": 820,
+       "name": "Greedent",
+       "level": 34
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 775,
+     "name": "Komala",
+     "level": 35,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Comatose",
+     "moves": [
+      "Yawn",
+      "Sucker Punch",
+      "Slam"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 982,
+     "name": "Dudunsparce",
+     "level": 35,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Serene Grace",
+     "moves": [
+      "Hyper Drill",
+      "Drill Run",
+      "Glare"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 398,
+     "name": "Staraptor",
+     "level": 36,
+     "types": [
+      "Normal",
+      "Flying"
+     ],
+     "tera": "Normal",
+     "ability": "Intimidate",
+     "moves": [
+      "Facade",
+      "Aerial Ace"
+     ],
+     "gender": "male"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 916,
+     "name": "Oinkologne",
+     "level": 65,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Gluttony",
+     "moves": [
+      "Body Slam",
+      "Bullet Seed",
+      "Zen Headbutt",
+      "Iron Head"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 775,
+     "name": "Komala",
+     "level": 65,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Comatose",
+     "moves": [
+      "Yawn",
+      "Sucker Punch",
+      "Wood Hammer",
+      "Zen Headbutt"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 628,
+     "name": "Braviary",
+     "level": 65,
+     "types": [
+      "Normal",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "Keen Eye",
+     "moves": [
+      "Brave Bird",
+      "Crush Claw",
+      "Close Combat",
+      "Rock Tomb"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 982,
+     "name": "Dudunsparce",
+     "level": 65,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "Serene Grace",
+     "moves": [
+      "Hyper Drill",
+      "Drill Run",
+      "Dragon Rush",
+      "Stone Edge"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 398,
+     "name": "Staraptor",
+     "level": 66,
+     "types": [
+      "Normal",
+      "Flying"
+     ],
+     "tera": "Normal",
+     "ability": "Intimidate",
+     "moves": [
+      "Facade",
+      "Brave Bird",
+      "Close Combat",
+      "Thief"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "montenevera",
+   "order": 6,
+   "town": "Montenevera",
+   "leader": "Ryme",
+   "type": "Ghost",
+   "trainers": [
+    {
+     "name": "Tas",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 353,
+       "name": "Shuppet",
+       "level": 40
+      },
+      {
+       "dex": 971,
+       "name": "Greavard",
+       "level": 40
+      }
+     ]
+    },
+    {
+     "name": "Lani",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 93,
+       "name": "Haunter",
+       "level": 40
+      },
+      {
+       "dex": 200,
+       "name": "Misdreavus",
+       "level": 40
+      }
+     ]
+    },
+    {
+     "name": "MC Sledge",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 302,
+       "name": "Sableye",
+       "level": 40
+      },
+      {
+       "dex": 426,
+       "name": "Drifblim",
+       "level": 40
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 354,
+     "name": "Banette",
+     "level": 41,
+     "types": [
+      "Ghost"
+     ],
+     "tera": "",
+     "ability": "Insomnia",
+     "moves": [
+      "Icy Wind",
+      "Sucker Punch",
+      "Shadow Sneak"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 778,
+     "name": "Mimikyu",
+     "level": 41,
+     "types": [
+      "Ghost",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "Disguise",
+     "moves": [
+      "Light Screen",
+      "Shadow Sneak",
+      "Slash"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 972,
+     "name": "Houndstone",
+     "level": 41,
+     "types": [
+      "Ghost"
+     ],
+     "tera": "",
+     "ability": "Sand Rush",
+     "moves": [
+      "Play Rough",
+      "Crunch",
+      "Phantom Force"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 849,
+     "name": "Toxtricity",
+     "level": 42,
+     "types": [
+      "Electric",
+      "Poison"
+     ],
+     "tera": "Ghost",
+     "ability": "Punk Rock",
+     "moves": [
+      "Discharge",
+      "Hex",
+      "Hyper Voice"
+     ],
+     "gender": "male"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 354,
+     "name": "Banette",
+     "level": 65,
+     "types": [
+      "Ghost"
+     ],
+     "tera": "",
+     "ability": "Insomnia",
+     "moves": [
+      "Icy Wind",
+      "Sucker Punch",
+      "Shadow Sneak",
+      "Phantom Force"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 778,
+     "name": "Mimikyu",
+     "level": 65,
+     "types": [
+      "Ghost",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "Disguise",
+     "moves": [
+      "Light Screen",
+      "Shadow Sneak",
+      "Slash",
+      "Play Rough"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 442,
+     "name": "Spiritomb",
+     "level": 65,
+     "types": [
+      "Ghost",
+      "Dark"
+     ],
+     "tera": "",
+     "ability": "Pressure",
+     "moves": [
+      "Protect",
+      "Sucker Punch",
+      "Curse",
+      "Will-O-Wisp"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 972,
+     "name": "Houndstone",
+     "level": 65,
+     "types": [
+      "Ghost"
+     ],
+     "tera": "",
+     "ability": "Sand Rush",
+     "moves": [
+      "Play Rough",
+      "Crunch",
+      "Phantom Force",
+      "Ice Fang"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 849,
+     "name": "Toxtricity",
+     "level": 66,
+     "types": [
+      "Electric",
+      "Poison"
+     ],
+     "tera": "Ghost",
+     "ability": "Punk Rock",
+     "moves": [
+      "Overdrive",
+      "Hex",
+      "Boomburst",
+      "Sludge Bomb"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "alfornada",
+   "order": 7,
+   "town": "Alfornada",
+   "leader": "Tulip",
+   "type": "Psychic",
+   "trainers": [
+    {
+     "name": "Emily",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 575,
+       "name": "Gothorita",
+       "level": 43
+      },
+      {
+       "dex": 281,
+       "name": "Kirlia",
+       "level": 43
+      }
+     ]
+    },
+    {
+     "name": "Rafael",
+     "className": "Gym Trainer",
+     "team": [
+      {
+       "dex": 326,
+       "name": "Grumpig",
+       "level": 43
+      },
+      {
+       "dex": 876,
+       "name": "Indeedee",
+       "level": 43
+      },
+      {
+       "dex": 308,
+       "name": "Medicham",
+       "level": 43
+      }
+     ]
+    }
+   ],
+   "team": [
+    {
+     "dex": 981,
+     "name": "Farigiraf",
+     "level": 44,
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "Armor Tail",
+     "moves": [
+      "Crunch",
+      "Zen Headbutt",
+      "Reflect"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 282,
+     "name": "Gardevoir",
+     "level": 44,
+     "types": [
+      "Psychic",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "Synchronize",
+     "moves": [
+      "Psychic",
+      "Dazzling Gleam",
+      "Energy Ball"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 956,
+     "name": "Espathra",
+     "level": 44,
+     "types": [
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "Opportunist",
+     "moves": [
+      "Psychic",
+      "Quick Attack",
+      "Shadow Ball"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 671,
+     "name": "Florges",
+     "level": 45,
+     "types": [
+      "Fairy"
+     ],
+     "tera": "Psychic",
+     "ability": "Flower Veil",
+     "moves": [
+      "Psychic",
+      "Moonblast",
+      "Petal Blizzard"
+     ],
+     "gender": "female"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 981,
+     "name": "Farigiraf",
+     "level": 65,
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "Armor Tail",
+     "moves": [
+      "Crunch",
+      "Zen Headbutt",
+      "Reflect",
+      "Iron Head"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 282,
+     "name": "Gardevoir",
+     "level": 65,
+     "types": [
+      "Psychic",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "Synchronize",
+     "moves": [
+      "Psychic",
+      "Dazzling Gleam",
+      "Energy Ball",
+      "Mystical Fire"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 956,
+     "name": "Espathra",
+     "level": 65,
+     "types": [
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "Opportunist",
+     "moves": [
+      "Psychic",
+      "Quick Attack",
+      "Shadow Ball",
+      "Dazzling Gleam"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 475,
+     "name": "Gallade",
+     "level": 65,
+     "types": [
+      "Psychic",
+      "Fighting"
+     ],
+     "tera": "",
+     "ability": "Steadfast",
+     "moves": [
+      "Psycho Cut",
+      "Leaf Blade",
+      "X-Scissor",
+      "Close Combat"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 671,
+     "name": "Florges",
+     "level": 66,
+     "types": [
+      "Fairy"
+     ],
+     "tera": "Psychic",
+     "ability": "Flower Veil",
+     "moves": [
+      "Psychic",
+      "Moonblast",
+      "Petal Blizzard",
+      "Charm"
+     ],
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "id": "glaseado",
+   "order": 8,
+   "town": "Glaseado",
+   "leader": "Grusha",
+   "type": "Ice",
+   "trainers": [],
+   "team": [
+    {
+     "dex": 873,
+     "name": "Frosmoth",
+     "level": 47,
+     "types": [
+      "Ice",
+      "Bug"
+     ],
+     "tera": "",
+     "ability": "Shield Dust",
+     "moves": [
+      "Blizzard",
+      "Bug Buzz",
+      "Tailwind"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 614,
+     "name": "Beartic",
+     "level": 47,
+     "types": [
+      "Ice"
+     ],
+     "tera": "",
+     "ability": "Snow Cloak",
+     "moves": [
+      "Aqua Jet",
+      "Icicle Crash",
+      "Earthquake"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 975,
+     "name": "Cetitan",
+     "level": 47,
+     "types": [
+      "Ice"
+     ],
+     "tera": "",
+     "ability": "Thick Fat",
+     "moves": [
+      "Ice Spinner",
+      "Liquidation",
+      "Ice Shard"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 334,
+     "name": "Altaria",
+     "level": 48,
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "tera": "Ice",
+     "ability": "Natural Cure",
+     "moves": [
+      "Ice Beam",
+      "Dragon Pulse",
+      "Moonblast",
+      "Hurricane"
+     ],
+     "gender": "female"
+    }
+   ],
+   "rematch": [
+    {
+     "dex": 873,
+     "name": "Frosmoth",
+     "level": 65,
+     "types": [
+      "Ice",
+      "Bug"
+     ],
+     "tera": "",
+     "ability": "Shield Dust",
+     "moves": [
+      "Blizzard",
+      "Bug Buzz",
+      "Tailwind"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 614,
+     "name": "Beartic",
+     "level": 65,
+     "types": [
+      "Ice"
+     ],
+     "tera": "",
+     "ability": "Snow Cloak",
+     "moves": [
+      "Aqua Jet",
+      "Icicle Crash",
+      "Earthquake"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 975,
+     "name": "Cetitan",
+     "level": 65,
+     "types": [
+      "Ice"
+     ],
+     "tera": "",
+     "ability": "Thick Fat",
+     "moves": [
+      "Ice Spinner",
+      "Liquidation",
+      "Ice Shard",
+      "Bounce"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 461,
+     "name": "Weavile",
+     "level": 65,
+     "types": [
+      "Dark",
+      "Ice"
+     ],
+     "tera": "",
+     "ability": "Pressure",
+     "moves": [
+      "Night Slash",
+      "Ice Punch",
+      "Shadow Claw",
+      "X-Scissor"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 334,
+     "name": "Altaria",
+     "level": 66,
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "tera": "Ice",
+     "ability": "Natural Cure",
+     "moves": [
+      "Ice Beam",
+      "Dragon Pulse",
+      "Moonblast",
+      "Hurricane"
+     ],
+     "gender": "female"
+    }
+   ]
+  }
+ ],
+ "za": [
+  {
+   "id": "zach",
+   "rank": "Z",
+   "leader": "Zach",
+   "location": "South Boulevard",
+   "team": [
+    {
+     "dex": 79,
+     "name": "Slowpoke",
+     "level": 8,
+     "types": [
+      "Water",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Water Gun",
+      "Growl",
+      "Tackle",
+      "Confusion"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 16,
+     "name": "Pidgey",
+     "level": 9,
+     "types": [
+      "Normal",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Tackle",
+      "Growl",
+      "Gust"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 25,
+     "name": "Pikachu",
+     "level": 9,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Quick Attack",
+      "Growl",
+      "Thunder Wave",
+      "Thunder Shock"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "yvon",
+   "rank": "Y",
+   "leader": "Yvon",
+   "location": "Bleu Plaza",
+   "team": [
+    {
+     "dex": 682,
+     "name": "Spritzee",
+     "level": 15,
+     "types": [
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Fairy Wind",
+      "Fake Tears",
+      "Disarming Voice"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 684,
+     "name": "Swirlix",
+     "level": 15,
+     "types": [
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Tackle",
+      "Charm",
+      "Fairy Wind",
+      "Fake Tears"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 666,
+     "name": "Vivillon",
+     "level": 16,
+     "types": [
+      "Bug",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Light Screen",
+      "Infestation",
+      "Gust",
+      "Draining Kiss"
+     ],
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "id": "xavi",
+   "rank": "X",
+   "leader": "Xavi",
+   "location": "Académie Étoile",
+   "team": [
+    {
+     "dex": 543,
+     "name": "Venipede",
+     "level": 20,
+     "types": [
+      "Bug",
+      "Poison"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Spikes",
+      "Rollout",
+      "Screech",
+      "Pin Missile"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 315,
+     "name": "Roselia",
+     "level": 20,
+     "types": [
+      "Grass",
+      "Poison"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Spikes",
+      "Sleep Powder",
+      "Razor Leaf",
+      "Magical Leaf"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 64,
+     "name": "Kadabra",
+     "level": 21,
+     "types": [
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Psybeam",
+      "Reflect",
+      "Shadow Ball",
+      "Confusion"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 676,
+     "name": "Furfrou",
+     "level": 21,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Fire Fang",
+      "Thunder Fang",
+      "Take Down",
+      "Bite"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "rintaro",
+   "rank": "W",
+   "leader": "Rintaro",
+   "location": "Restaurant Le Nah",
+   "team": [
+    {
+     "dex": 512,
+     "name": "Simisage",
+     "level": 24,
+     "types": [
+      "Grass"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Protect",
+      "Vine Whip",
+      "Bite",
+      "Magical Leaf"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 516,
+     "name": "Simipour",
+     "level": 24,
+     "types": [
+      "Water"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Protect",
+      "Bite",
+      "Bubble Beam",
+      "Water Gun"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 514,
+     "name": "Simisear",
+     "level": 24,
+     "types": [
+      "Fire"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Protect",
+      "Bite",
+      "Ember",
+      "Flame Wheel"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "vinnie",
+   "rank": "???",
+   "leader": "Vinnie",
+   "location": "Quasartico Inc.",
+   "team": [
+    {
+     "dex": 229,
+     "name": "Houndoom",
+     "level": 30,
+     "types": [
+      "Dark",
+      "Fire"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Fire Fang",
+      "Fire Spin",
+      "Bite",
+      "Roar"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 319,
+     "name": "Sharpedo",
+     "level": 30,
+     "types": [
+      "Water",
+      "Dark"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Whirlpool",
+      "Aqua Jet",
+      "Night Slash",
+      "Slash"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 427,
+     "name": "Buneary",
+     "level": 30,
+     "types": [
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Charm",
+      "Quick Attack",
+      "Draining Kiss",
+      "Brutal Swing"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 780,
+     "name": "Drampa",
+     "level": 32,
+     "types": [
+      "Normal",
+      "Dragon"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Safeguard",
+      "Icy Wind",
+      "Twister",
+      "Glare"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "canari",
+   "rank": "F",
+   "leader": "Canari",
+   "location": "Racine Construction",
+   "team": [
+    {
+     "dex": 695,
+     "name": "Heliolisk",
+     "level": 37,
+     "types": [
+      "Electric",
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Swift",
+      "Parabolic Charge",
+      "Volt Switch",
+      "Bulldoze"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 181,
+     "name": "Ampharos",
+     "level": 38,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Cotton Guard",
+      "Discharge",
+      "Power Gem",
+      "Dragon Pulse"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 618,
+     "name": "Stunfisk",
+     "level": 38,
+     "types": [
+      "Ground",
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Discharge",
+      "Spark",
+      "Charge",
+      "Mud Shot"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 604,
+     "name": "Eelektross",
+     "level": 39,
+     "types": [
+      "Electric"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Discharge",
+      "Crunch",
+      "Volt Switch",
+      "Eerie Impulse"
+     ],
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "id": "ivor",
+   "rank": "E",
+   "leader": "Ivor",
+   "location": "Justice Dojo",
+   "team": [
+    {
+     "dex": 214,
+     "name": "Heracross",
+     "level": 45,
+     "types": [
+      "Bug",
+      "Fighting"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Rock Blast",
+      "Pin Missile",
+      "Aerial Ace",
+      "Brick Break"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 308,
+     "name": "Medicham",
+     "level": 46,
+     "types": [
+      "Fighting",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Zen Headbutt",
+      "Rock Smash",
+      "Protect",
+      "Ice Punch"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 68,
+     "name": "Machamp",
+     "level": 46,
+     "types": [
+      "Fighting"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Bulldoze",
+      "Brick Break",
+      "Brutal Swing",
+      "Bulk Up"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 870,
+     "name": "Falinks",
+     "level": 47,
+     "types": [
+      "Fighting"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Iron Head",
+      "Brick Break",
+      "Rock Slide",
+      "No Retreat"
+     ],
+     "gender": "none"
+    }
+   ]
+  },
+  {
+   "id": "corbeau",
+   "rank": "D",
+   "leader": "Corbeau",
+   "location": "Autumnal Avenue",
+   "team": [
+    {
+     "dex": 545,
+     "name": "Scolipede",
+     "level": 52,
+     "types": [
+      "Bug",
+      "Poison"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Iron Tail",
+      "X-Scissor",
+      "Poison Jab",
+      "Pin Missile"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 24,
+     "name": "Arbok",
+     "level": 50,
+     "types": [
+      "Poison"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Leech Life",
+      "Screech",
+      "Glare",
+      "Bite"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 130,
+     "name": "Gyarados",
+     "level": 51,
+     "types": [
+      "Water",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Crunch",
+      "Waterfall",
+      "Dragon Rush",
+      "Bounce"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 407,
+     "name": "Roserade",
+     "level": 51,
+     "types": [
+      "Grass",
+      "Poison"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Giga Drain",
+      "Magical Leaf",
+      "Sludge Bomb",
+      "Sleep Powder"
+     ],
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "id": "jacinthe",
+   "rank": "C",
+   "leader": "Jacinthe",
+   "location": "Hotel Richissime",
+   "team": [
+    {
+     "dex": 703,
+     "name": "Carbink",
+     "level": 57,
+     "types": [
+      "Rock",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Stealth Rock",
+      "Stone Edge",
+      "Moonblast",
+      "Flash Cannon"
+     ],
+     "gender": "none"
+    },
+    {
+     "dex": 303,
+     "name": "Mawile",
+     "level": 58,
+     "types": [
+      "Steel",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Play Rough",
+      "Iron Head",
+      "Crunch",
+      "Fire Fang"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 699,
+     "name": "Aurorus",
+     "level": 58,
+     "types": [
+      "Rock",
+      "Ice"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Blizzard",
+      "Freeze-Dry",
+      "Rock Blast",
+      "Protect"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 282,
+     "name": "Gardevoir",
+     "level": 58,
+     "types": [
+      "Psychic",
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Moonblast",
+      "Mystical Fire",
+      "Psychic",
+      "Calm Mind"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 36,
+     "name": "Clefable",
+     "level": 59,
+     "types": [
+      "Fairy"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Air Slash",
+      "Moonblast",
+      "Mystical Fire",
+      "Protect"
+     ],
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "id": "grisham",
+   "rank": "B",
+   "leader": "Grisham",
+   "location": "Centrico Plaza",
+   "team": [
+    {
+     "dex": 675,
+     "name": "Pangoro",
+     "level": 61,
+     "types": [
+      "Fighting",
+      "Dark"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Brick Break",
+      "Crunch",
+      "Bullet Punch",
+      "Protect"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 687,
+     "name": "Malamar",
+     "level": 61,
+     "types": [
+      "Dark",
+      "Psychic"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Hypnosis",
+      "Psyshock",
+      "Night Slash",
+      "Liquidation"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 668,
+     "name": "Pyroar",
+     "level": 61,
+     "types": [
+      "Fire",
+      "Normal"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Overheat",
+      "Earth Power",
+      "Snarl",
+      "Hyper Voice"
+     ],
+     "gender": "female"
+    },
+    {
+     "dex": 248,
+     "name": "Tyranitar",
+     "level": 62,
+     "types": [
+      "Rock",
+      "Dark"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Stone Edge",
+      "Ice Punch",
+      "Crunch",
+      "Earthquake"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 373,
+     "name": "Salamence",
+     "level": 62,
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Aerial Ace",
+      "Earthquake",
+      "Fire Fang",
+      "Draco Meteor"
+     ],
+     "gender": "male"
+    },
+    {
+     "dex": 6,
+     "name": "Charizard",
+     "level": 63,
+     "types": [
+      "Fire",
+      "Flying"
+     ],
+     "tera": "",
+     "ability": "",
+     "moves": [
+      "Flare Blitz",
+      "Air Slash",
+      "Dragon Rush",
+      "Protect"
+     ],
+     "gender": "male"
+    }
+   ]
+  }
+ ]
+}
